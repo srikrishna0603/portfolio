@@ -4,69 +4,9 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import FadeIn from "../shared/FadeIn";
 import LiveProjectButton from "../shared/LiveProjectButton";
+import { projects } from "@/lib/data";
 
-interface ProjectItem {
-  num: string;
-  category: string;
-  name: string;
-  desc: string;
-  live: string;
-  source?: string;
-  video?: string;
-  stack: string[];
-  col1Img1: string;
-  col1Img2: string;
-  col2Img: string;
-}
-
-const projectsList: ProjectItem[] = [
-  {
-    num: "01",
-    category: "Cybersecurity & Graph Intelligence",
-    name: "ShieldGraph",
-    desc: "Full-stack software supply chain & vulnerability blast-radius analyzer powered by CognoDB Cloud (openCypher/Bolt) and React 3D WebGL.",
-    live: "https://shield-graph.vercel.app",
-    source: "https://github.com/srikrishna0603/shield-graph",
-    video: "https://www.loom.com/share/5afe4be86c164796bbec29df1a6ff330",
-    stack: ["Python", "FastAPI", "CognoDB Cloud", "openCypher", "Three.js 3D", "React", "Vercel"],
-    col1Img1:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85",
-    col1Img2:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85",
-    col2Img:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85",
-  },
-  {
-    num: "02",
-    category: "Blockchain & Security",
-    name: "BlockProof",
-    desc: "Full-stack blockchain document verification system utilizing SHA-256 cryptographic hashing and an immutable tamper-proof ledger.",
-    live: "https://blockproof-frontend.vercel.app",
-    source: "https://github.com/srikrishna0603/blockproof-project",
-    stack: ["Node.js", "Express.js", "JavaScript", "SHA-256", "REST APIs", "Vercel", "Render"],
-    col1Img1:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85",
-    col1Img2:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85",
-    col2Img:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85",
-  },
-  {
-    num: "03",
-    category: "Computer Vision & AI",
-    name: "SolarVision & MeterVision",
-    desc: "Industrial thermal anomaly inspection and meter-dial detection pipelines built with YOLOv8 and YOLOv11 for automated infrastructure monitoring.",
-    live: "https://github.com/srikrishna0603",
-    source: "https://github.com/srikrishna0603",
-    stack: ["Python", "YOLOv8", "YOLOv11", "OpenCV", "Object Detection", "Thermal Imaging"],
-    col1Img1:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85",
-    col1Img2:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85",
-    col2Img:
-      "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85",
-  },
-];
+type ProjectItem = (typeof projects)[number];
 
 function Card({
   project,
@@ -121,7 +61,7 @@ function Card({
           </div>
 
           <div className="flex items-center gap-3">
-            {project.video && (
+            {"video" in project && project.video && (
               <a
                 href={project.video}
                 target="_blank"
@@ -135,7 +75,7 @@ function Card({
           </div>
         </div>
 
-        {/* Bottom Row - 2-Column Image Showcase Grid */}
+        {/* Bottom Row - 2-Column Image Showcase Grid with REAL Screenshots */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           {/* Left Column - 40% Width (2 Stacked Images) */}
           <div className="md:col-span-5 flex flex-col gap-4">
@@ -145,7 +85,7 @@ function Card({
                 alt={`${project.name} interface 1`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
+                className="object-cover object-top transition-transform duration-500 hover:scale-105"
                 unoptimized
               />
             </div>
@@ -155,7 +95,7 @@ function Card({
                 alt={`${project.name} interface 2`}
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
+                className="object-cover object-top transition-transform duration-500 hover:scale-105"
                 unoptimized
               />
             </div>
@@ -168,7 +108,7 @@ function Card({
               alt={`${project.name} main feature`}
               fill
               sizes="(max-width: 768px) 100vw, 60vw"
-              className="object-cover transition-transform duration-500 hover:scale-105"
+              className="object-cover object-top transition-transform duration-500 hover:scale-105"
               unoptimized
             />
           </div>
@@ -209,20 +149,20 @@ export default function ProjectsSection() {
             className="hero-heading font-black uppercase tracking-tight leading-none"
             style={{ fontSize: "clamp(3rem, 11vw, 150px)" }}
           >
-            Project
+            Projects
           </h2>
         </FadeIn>
       </div>
 
       <div className="relative">
-        {projectsList.map((project, index) => {
-          const targetScale = 1 - (projectsList.length - 1 - index) * 0.035;
+        {projects.map((project, index) => {
+          const targetScale = 1 - (projects.length - 1 - index) * 0.035;
           return (
             <Card
               key={project.num}
               project={project}
               index={index}
-              total={projectsList.length}
+              total={projects.length}
               range={[index * 0.33, 1]}
               targetScale={targetScale}
               progress={scrollYProgress}
