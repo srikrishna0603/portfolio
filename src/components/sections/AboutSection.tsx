@@ -16,7 +16,7 @@ const factIcons = {
 
 export default function AboutSection() {
   const bioText =
-    "I'm N. Sri Krishna Sowri, an Electronics & Communication Engineering undergraduate at CBIT, Hyderabad, currently working as a paid Software Development Intern at CES Neosilica. I architect scalable backend systems with Python & FastAPI, model cybersecurity networks with CognoDB graph databases, and engineer industrial computer vision pipelines with YOLOv8 & YOLOv11. Let's build something incredible together!";
+    "I'm N. Sri Krishna Sowri, a Software Engineer and final-year Electronics & Communication Engineering undergraduate at CBIT, Hyderabad. I'm currently a paid Software Development Intern at CES Neosilica, where I build backend systems and APIs with Python & FastAPI. I also engineer computer vision pipelines with YOLOv8 & YOLOv11 — from dataset annotation to edge deployment — as a technical differentiator alongside core backend work. Let's build something incredible together!";
 
   return (
     <section

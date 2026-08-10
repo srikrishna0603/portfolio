@@ -40,9 +40,9 @@ export const stats = [
 export const aboutHeading = "Engineer at the intersection of vision, backend, and systems.";
 
 export const aboutParas = [
-  "I'm N. Sri Krishna Sowri, an Electronics & Communication Engineering undergraduate at CBIT, Hyderabad, currently working as a paid Software Development Intern at CES Neosilica.",
-  "My work spans high-performance backend systems, cybersecurity graph databases, and applied computer vision. On the backend, I architect scalable APIs with Python, FastAPI, and managed openCypher graph databases (CognoDB Cloud). In computer vision, I build industrial anomaly detection pipelines with YOLOv8 and YOLOv11.",
-  "I love taking complex systems from architectural concept to live production deployment — having independently shipped ShieldGraph (a 3D supply chain vulnerability analyzer) and BlockProof (a live blockchain document ledger).",
+  "I'm N. Sri Krishna Sowri, a Software Engineer and final-year Electronics & Communication Engineering undergraduate at CBIT, Hyderabad.",
+  "I'm currently a paid Software Development Intern at CES Neosilica, where I build backend systems and APIs with Python & FastAPI.",
+  "I also engineer computer vision pipelines with YOLOv8 & YOLOv11 — from dataset annotation to edge deployment — as a technical differentiator alongside core backend work. Let's build something incredible together!",
 ] as const;
 
 export const strengths = ["System Design", "Problem Solving", "Ownership", "Rapid Iteration", "Deployment"] as const;
