@@ -2,31 +2,26 @@
 import React from "react";
 import FadeIn from "../shared/FadeIn";
 
-const services = [
+const items = [
   {
     num: "01",
     name: "Backend & Systems Engineering",
-    desc: "Architecting high-concurrency RESTful microservices and data pipelines with Python and FastAPI, focusing on low latency, connection pooling, and robust fault-tolerance.",
+    desc: "Architecting RESTful APIs and backend services with Python and FastAPI — focused on clean data pipelines, connection handling, and reliable, maintainable systems.",
   },
   {
     num: "02",
-    name: "Graph Databases & openCypher",
-    desc: "Modeling complex interconnected property graphs in CognoDB Cloud and Neo4j via the Bolt 5.0 protocol to execute variable-depth multi-hop path and blast-radius traversals.",
+    name: "Computer Vision & Applied AI",
+    desc: "Building end-to-end object detection and inspection pipelines with YOLOv8 & YOLOv11 — from dataset annotation and training to edge deployment — as a technical differentiator on top of core engineering work.",
   },
   {
     num: "03",
-    name: "Computer Vision & Deep Learning",
-    desc: "Developing end-to-end industrial object detection and anomaly inspection workflows with YOLOv8 & YOLOv11 — from precision dataset annotation to edge model inference.",
+    name: "ShieldGraph — Vulnerability Blast Radius Analyzer",
+    desc: "Models microservices, dependencies, and CVEs as a property graph (Neo4j/Cypher) to trace multi-hop vulnerability exposure and compute remediation paths. Backend in FastAPI, frontend in React.",
   },
   {
     num: "04",
-    name: "Cybersecurity & AppSec",
-    desc: "Engineering automated Software Supply Chain & SBOM blast radius analyzers and SHA-256 cryptographic verification systems to identify and patch critical zero-day CVE vulnerabilities.",
-  },
-  {
-    num: "05",
-    name: "3D Web & Interactive Frontend",
-    desc: "Building immersive WebGL graph visualizers and responsive interfaces with React, Next.js, Three.js, and Tailwind CSS to make deep technical data intuitive and interactive.",
+    name: "3D Web",
+    desc: "Built with Next.js, TypeScript, Tailwind, and React Three Fiber for an interactive 3D hero scene.",
   },
 ];
 
@@ -42,12 +37,12 @@ export default function ServicesSection() {
             className="font-black uppercase tracking-tight leading-none text-[#0C0C0C]"
             style={{ fontSize: "clamp(2.8rem, 11vw, 150px)" }}
           >
-            Services
+            What I Build
           </h2>
         </FadeIn>
 
         <div className="flex flex-col">
-          {services.map((item, idx) => (
+          {items.map((item, idx) => (
             <FadeIn key={item.num} delay={idx * 0.08} y={30} duration={0.7}>
               <div className="flex flex-col md:flex-row md:items-center justify-between py-8 sm:py-10 md:py-12 border-b border-[#0C0C0C]/15 gap-4 md:gap-8 group transition-colors duration-300 hover:bg-black/[0.02] px-2 sm:px-4 rounded-xl">
                 {/* Number */}
