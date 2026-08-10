@@ -1,5 +1,5 @@
 "use client";
-import { ExternalLink, Github, Check } from "lucide-react";
+import { ExternalLink, Github, Check, Video } from "lucide-react";
 import Reveal from "./Reveal";
 import { projects } from "@/lib/data";
 
@@ -10,39 +10,44 @@ export default function Projects() {
         <Reveal>
           <span className="eyebrow"><span className="hx">0x03</span> Projects</span>
           <h2 className="h-sec">Shipped, not sketched.</h2>
-          <p className="lead">A live system I conceived, built, and deployed independently — front to back.</p>
+          <p className="lead">Live full-stack production systems I conceived, architected, and deployed independently — front to back.</p>
         </Reveal>
-        {projects.map((p) => (
-          <Reveal key={p.name} delay={0.05}>
-            <div className="proj-card bracket">
-              <div className="proj-visual">
-                <span className="proj-badge"><span className="dot-live" /> LIVE · vercel.app</span>
-                <pre className="hash-viz">
-{`$ upload  contract.pdf
-sha-256 → `}<span className="v">a3f1c9…8e02b7</span>{`
-ledger  → block #0x1f · immutable
-verify  → `}<span className="ok">✓ authentic · untampered</span>
-                </pre>
-              </div>
-              <div className="proj-body">
-                <h3>{p.name}</h3>
-                <div className="proj-sub">{p.sub}</div>
-                <p className="proj-blurb">{p.blurb}</p>
-                <div className="feat">
-                  {p.features.map((f) => <div key={f}><Check size={14} /> {f}</div>)}
+        <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
+          {projects.map((p, idx) => (
+            <Reveal key={p.name} delay={0.05 * (idx + 1)}>
+              <div className="proj-card bracket">
+                <div className="proj-visual">
+                  <span className="proj-badge"><span className="dot-live" /> LIVE · vercel.app</span>
+                  <pre className="hash-viz">
+                    <span className="v">{p.visualCode.cmd}</span>{"\n"}
+                    {p.visualCode.line1}{"\n"}
+                    {p.visualCode.line2}{"\n"}
+                    <span className="ok">{p.visualCode.status}</span>
+                  </pre>
                 </div>
-                <div className="stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
-                <div className="proj-links">
-                  <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer" data-cursor><ExternalLink size={16} /> Live Demo</a>
-                  <a className="btn" href={p.source} target="_blank" rel="noopener noreferrer" data-cursor><Github size={16} /> Source</a>
+                <div className="proj-body">
+                  <h3>{p.name}</h3>
+                  <div className="proj-sub">{p.sub}</div>
+                  <p className="proj-blurb">{p.blurb}</p>
+                  <div className="feat">
+                    {p.features.map((f) => <div key={f}><Check size={14} /> {f}</div>)}
+                  </div>
+                  <div className="stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
+                  <div className="proj-links">
+                    <a className="btn primary" href={p.live} target="_blank" rel="noopener noreferrer" data-cursor><ExternalLink size={16} /> Live Demo</a>
+                    <a className="btn" href={p.source} target="_blank" rel="noopener noreferrer" data-cursor><Github size={16} /> Source</a>
+                    {"video" in p && p.video && (
+                      <a className="btn" href={p.video} target="_blank" rel="noopener noreferrer" data-cursor><Video size={16} /> Video</a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </div>
       </div>
       <style jsx>{`
-        .proj-card { margin-top: 44px; display: grid; grid-template-columns: 1.05fr 1fr; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; background: var(--surface); transition: 0.4s var(--ease); }
+        .proj-card { margin-top: 24px; display: grid; grid-template-columns: 1.05fr 1fr; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; background: var(--surface); transition: 0.4s var(--ease); }
         .proj-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
         .proj-visual { position: relative; min-height: 340px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--border); background: radial-gradient(500px 300px at 30% 20%, rgba(91,140,255,.22), transparent 60%), radial-gradient(400px 300px at 90% 90%, rgba(255,122,90,.18), transparent 60%), var(--bg-3); }
         .proj-badge { align-self: flex-start; font-family: var(--font-mono); font-size: 11.5px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: rgba(0,0,0,.25); color: var(--teal); display: inline-flex; gap: 7px; align-items: center; }

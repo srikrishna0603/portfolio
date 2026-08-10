@@ -1,9 +1,9 @@
 "use client";
-import { Medal, Zap, Trophy, Globe, Users, Activity } from "lucide-react";
+import { Medal, Zap, Trophy, Globe, Users, Activity, Shield } from "lucide-react";
 import Reveal from "./Reveal";
 import { achievements } from "@/lib/data";
 
-const icons = { medal: Medal, zap: Zap, trophy: Trophy, globe: Globe, users: Users, activity: Activity };
+const icons = { medal: Medal, zap: Zap, trophy: Trophy, globe: Globe, users: Users, activity: Activity, shield: Shield };
 
 export default function Achievements() {
   return (
@@ -15,7 +15,7 @@ export default function Achievements() {
         </Reveal>
         <div className="ach-grid">
           {achievements.map((a, i) => {
-            const Icon = icons[a.icon as keyof typeof icons];
+            const Icon = icons[a.icon as keyof typeof icons] || Medal;
             return (
               <Reveal key={a.title} delay={i * 0.04}>
                 <div className={`ach ${a.gold ? "gold" : ""}`}>
