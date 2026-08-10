@@ -1,8 +1,9 @@
 import React from "react";
 import HeroSection from "@/components/sections/HeroSection";
-import MarqueeSection from "@/components/sections/MarqueeSection";
 import AboutSection from "@/components/sections/AboutSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
 import ServicesSection from "@/components/sections/ServicesSection";
+import ToolkitSection from "@/components/sections/ToolkitSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import FooterSection from "@/components/sections/FooterSection";
 
@@ -12,19 +13,22 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <HeroSection />
 
-      {/* 2. MARQUEE SECTION */}
-      <MarqueeSection />
-
-      {/* 3. ABOUT SECTION */}
+      {/* 2. ABOUT SECTION */}
       <AboutSection />
 
-      {/* 4. SERVICES / DOMAINS SECTION */}
+      {/* 3. EXPERIENCE SECTION */}
+      <ExperienceSection />
+
+      {/* 4. SERVICES / DOMAINS SECTION (WHITE CONTRAST) */}
       <ServicesSection />
 
-      {/* 5. PROJECTS SECTION (STICKY STACKING CARDS) */}
+      {/* 5. TOOLKIT & SKILLS */}
+      <ToolkitSection />
+
+      {/* 6. PROJECTS SECTION (STICKY STACKING CARDS) */}
       <ProjectsSection />
 
-      {/* 6. FOOTER & CONTACT SECTION */}
+      {/* 7. FOOTER & CONTACT */}
       <FooterSection />
     </main>
   );
