@@ -6,51 +6,40 @@ const url = "https://srikrishnasowri.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: `${person.name} — ${person.title}`,
+  title: `${person.name} — Software Developer & 3D Systems Engineer`,
   description: person.tagline,
-  keywords: ["Sri Krishna Sowri", "Software Developer", "Computer Vision", "YOLO", "FastAPI", "Python", "CBIT", "Portfolio"],
+  keywords: ["Sri Krishna Sowri", "Software Developer", "Cybersecurity", "CognoDB", "openCypher", "FastAPI", "Computer Vision", "YOLO", "Portfolio"],
   authors: [{ name: person.name }],
   openGraph: {
     type: "website",
     url,
-    title: `${person.name} — ${person.title}`,
-    description: "Software Developer & Computer Vision Engineer. Builds industrial CV pipelines and full-stack systems.",
+    title: `${person.name} — Software Developer & Systems Engineer`,
+    description: person.tagline,
     siteName: person.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${person.name} — ${person.title}`,
-    description: "Software Developer & Computer Vision Engineer.",
+    title: `${person.name} — Software Developer`,
+    description: person.tagline,
   },
   robots: { index: true, follow: true },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: person.name,
-  jobTitle: person.title,
-  email: person.email,
-  telephone: person.phone,
-  address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
-  alumniOf: "Chaitanya Bharathi Institute of Technology",
-  sameAs: [person.links.linkedin, person.links.github],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0d0d0f" />
+        <meta name="theme-color" content="#0C0C0C" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,700;1,900&family=JetBrains+Mono:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}</body>
+      <body className="bg-[#0C0C0C] text-[#D7E2EA] font-sans antialiased overflow-x-clip">
+        {children}
+      </body>
     </html>
   );
 }

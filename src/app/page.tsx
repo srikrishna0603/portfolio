@@ -1,47 +1,31 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Achievements from "@/components/Achievements";
-import Education from "@/components/Education";
-import Profiles from "@/components/Profiles";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import CommandPalette from "@/components/CommandPalette";
-import { CustomCursor, ScrollProgress, BackToTop } from "@/components/Chrome";
-import WarpBackgroundLoader from "@/components/WarpBackgroundLoader";
+import React from "react";
+import HeroSection from "@/components/sections/HeroSection";
+import MarqueeSection from "@/components/sections/MarqueeSection";
+import AboutSection from "@/components/sections/AboutSection";
+import ServicesSection from "@/components/sections/ServicesSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import FooterSection from "@/components/sections/FooterSection";
 
 export default function Home() {
   return (
-    <>
-      {/* atmosphere */}
-      <div className="backdrop" />
-      <div className="aurora a1" />
-      <div className="aurora a2" />
-      <WarpBackgroundLoader />
-      <div className="grid-overlay" />
+    <main className="w-full bg-[#0C0C0C] min-h-screen text-[#D7E2EA] overflow-x-clip selection:bg-cyan-500 selection:text-black">
+      {/* 1. HERO SECTION */}
+      <HeroSection />
 
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar />
-      <CommandPalette />
+      {/* 2. MARQUEE SECTION */}
+      <MarqueeSection />
 
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Achievements />
-        <Education />
-        <Profiles />
-        <Contact />
-      </main>
+      {/* 3. ABOUT SECTION */}
+      <AboutSection />
 
-      <Footer />
-      <BackToTop />
-    </>
+      {/* 4. SERVICES / DOMAINS SECTION */}
+      <ServicesSection />
+
+      {/* 5. PROJECTS SECTION (STICKY STACKING CARDS) */}
+      <ProjectsSection />
+
+      {/* 6. FOOTER & CONTACT SECTION */}
+      <FooterSection />
+    </main>
   );
 }
