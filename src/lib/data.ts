@@ -7,6 +7,7 @@ export const person = {
   monogram: "NK",
   title: "Software Developer & Systems Builder",
   roles: [
+    "Founder & Product Engineer · ATHENA",
     "Software Developer",
     "Cybersecurity & Graph Systems",
     "Backend Developer · Python · FastAPI",
@@ -14,7 +15,7 @@ export const person = {
     "Full-Stack Builder",
   ],
   tagline:
-    "ECE undergraduate and paid Software Development Intern building across backend systems, graph databases, and applied computer vision — from an openCypher supply-chain blast radius analyzer and a live blockchain document ledger to industrial thermal CV pipelines.",
+    "ECE undergraduate and product engineer building ATHENA, a source-grounded research and study workspace, alongside backend systems, graph intelligence, and applied computer vision.",
   location: "Hyderabad, Telangana, India",
   email: "srikrishnasowri0000@gmail.com",
   phone: "+91 98496 66197",
@@ -41,6 +42,7 @@ export const aboutHeading = "Engineer at the intersection of vision, backend, an
 
 export const aboutParas = [
   "I'm N. Sri Krishna Sowri, a Software Engineer and final-year Electronics & Communication Engineering undergraduate at CBIT, Hyderabad.",
+  "I'm the founder and product engineer behind ATHENA, a pre-launch source-grounded workspace that brings private documents, inspectable evidence, and structured study tools into one focused workflow.",
   "I'm currently a paid Software Development Intern at CES Neosilica, where I build backend systems and APIs with Python & FastAPI.",
   "I also engineer computer vision pipelines with YOLOv8 & YOLOv11 — from dataset annotation to edge deployment — as a technical differentiator alongside core backend work. Let's build something incredible together!",
 ] as const;
@@ -49,12 +51,24 @@ export const strengths = ["System Design", "Problem Solving", "Ownership", "Rapi
 
 export const aboutFacts = [
   { icon: "graduation", title: "Education", body: "B.E. ECE · CBIT Hyderabad · 2023–2027 · CGPA 7.5" },
-  { icon: "briefcase", title: "Current role", body: "Software Development Intern (Paid) · CES Neosilica · Jun–Sep 2026" },
-  { icon: "target", title: "Objective", body: "A Software Developer role where I can contribute, grow, and solve real engineering problems." },
+  { icon: "briefcase", title: "Current build", body: "Founder & Product Engineer · ATHENA · 2026–Present" },
+  { icon: "target", title: "Engineering focus", body: "Source-grounded AI workflows, backend systems, graph intelligence and applied computer vision." },
   { icon: "award", title: "Recognition", body: "Gold Medalist, Mathematics Olympiad · Nexathon 2026 hackathon participant" },
 ] as const;
 
 export const experience = [
+  {
+    when: "2026 — PRESENT · FOUNDER / PRODUCT ENGINEER",
+    org: "ATHENA",
+    role: "Founder & Product Engineer — Source-grounded research workspace",
+    tech: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Object Storage", "RAG", "Citations"],
+    points: [
+      "Building a pre-launch workspace for students, researchers and teams to work from private source material with inspectable passages and grounded study workflows.",
+      "Implemented source search, citation inspection, study-kit generation, quizzes, flashcards, extraction and exam-pattern analysis with uncertainty-aware product copy.",
+      "Added server-side plan entitlements, Redis-backed quotas, provider cost reservations and a fail-closed cost kill switch for future metered AI features.",
+      "Maintaining a reviewed release candidate with explicit beta gates; external access remains closed until staging, recovery, provider and founder-acceptance evidence is complete.",
+    ],
+  },
   {
     when: "JUN 2026 — SEP 2026 · PAID INTERNSHIP",
     org: "CES Neosilica",
@@ -204,5 +218,27 @@ export const projects = [
     col1Img1: "/projects/thermal-solar-inspection.jpg",
     col1Img2: "/projects/thermal-solar-inspection.jpg",
     col2Img: "/projects/yolov11-architecture.png",
+  },
+  {
+    num: "04",
+    category: "AI Product Engineering",
+    name: "ATHENA",
+    sub: "Source-grounded research & study workspace · 2026–Present",
+    blurb:
+      "A pre-launch workspace that keeps private source material, evidence inspection and structured study tools in one workflow. The product is in internal testing; the public beta is not open.",
+    features: [
+      "Account-scoped document workspace",
+      "Source passage search and citation inspection",
+      "Study kits, quizzes and flashcards",
+      "Exam-pattern analysis with uncertainty language",
+      "Plan entitlements, quotas and cost guardrails",
+      "FastAPI backend with React frontend",
+    ],
+    stack: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "RAG", "Source citations"],
+    live: "https://github.com/srikrishna0603/athena",
+    source: "https://github.com/srikrishna0603/athena",
+    col1Img1: "/projects/athena-dashboard.png",
+    col1Img2: "/projects/athena-study-workspace.png",
+    col2Img: "/projects/athena-login.png",
   },
 ] as const;
